@@ -2,24 +2,22 @@ package main
 
 import (
 	"log"
-	"os"
-	"github.com/joho/godotenv"
+
+	pkg "github.com/gordstep/ssh-checker-bot/pkg"
 
 	tgbotapi "github.com/go-telegram-bot-api/telegram-bot-api/v5"
 )
 
 func main() {
-
-	err := godotenv.Load()
-  	if err != nil {
-    	log.Fatal("Error loading .env file")
-  	}
-
-	bot, err := tgbotapi.NewBotAPI(os.Getenv("BOT_TOKEN"))
+	config, err := pkg.InitConfig("config.yaml")
 	if err != nil {
 		log.Panic(err)
 	}
 
+	bot, err := tgbotapi.NewBotAPI(config.BotToken)
+	if err != nil {
+		log.Panic(err)
+	}
 
 	bot.Debug = true
 
@@ -40,4 +38,4 @@ func main() {
 			bot.Send(msg)
 		}
 	}
-}	
+}
