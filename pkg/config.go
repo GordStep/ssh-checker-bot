@@ -72,7 +72,10 @@ func LoadConfig(cfg_filename string) (*Config, error) {
 func createExampleConfig() {
 	example := `# Конфигурация Telegram бота для мониторинга процессов
 bot_token: "YOUR_BOT_TOKEN_HERE"
+<<<<<<< HEAD
 #bot_token: "$BOT_TOKEN" # # Возьмет из переменной окружения BOT_TOKEN
+=======
+>>>>>>> 9f6421c29f9c59c701b1e80f17708f44a64e554e
 name: "Example Server"
 host: "192.168.1.100"
 port: 22
